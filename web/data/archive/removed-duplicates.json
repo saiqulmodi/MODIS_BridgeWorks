@@ -1,0 +1,477 @@
+{
+ "about": "Questions removed from the BridgeWorks game bank (owner rule: at most 2 similar questions in the whole bank, never two with the same numbers; similar = tools/similar.py). Not used by the game, never cached or shipped. Taken from commit 379d9d3; the same 7 questions FAILSPAN archived for these groups in its commit 76b4714. Their rows are now null in data/q/<level>.json, so row numbers (saved progress) never shift. 'original_row' is the row exactly as it was: [subject index, question, options, answer index, explanation, bengali, chapter].",
+ "removed_on": "2026-11-29",
+ "eligible_after": "2027-05-29",
+ "count": 7,
+ "per_class": {
+  "Class 8": 1,
+  "Class 9": 1,
+  "Class 10": 0,
+  "Class 11": 0,
+  "Class 12": 0,
+  "BE": 0,
+  "NIT": 4,
+  "IIT": 1,
+  "Expert Engineer": 0
+ },
+ "questions": [
+  {
+   "cls": "Class 8",
+   "level": 8,
+   "subject": "edge",
+   "row": 3207,
+   "group": "g1",
+   "group_pattern": "using an identity, # x # equals",
+   "group_size": 3,
+   "kept": [
+    {
+     "cls": "Class 8",
+     "level": 8,
+     "row": 2923,
+     "question": "Using an identity, 99 x 101 equals:",
+     "options": [
+      "10099",
+      "9999",
+      "10001",
+      "9899"
+     ]
+    },
+    {
+     "cls": "Class 9",
+     "level": 9,
+     "row": 3129,
+     "question": "Using an identity, 103 x 97 equals:",
+     "options": [
+      "10009",
+      "9991",
+      "10091",
+      "9901"
+     ]
+    }
+   ],
+   "question": "Using an identity, 98 x 102 equals:",
+   "options": [
+    "10004",
+    "9994",
+    "9996",
+    "10006"
+   ],
+   "answer": 2,
+   "answer_text": "9996",
+   "explanation": "100^2 - 2^2.",
+   "original_row": [
+    4,
+    "Using an identity, 98 x 102 equals:",
+    [
+     "10004",
+     "9994",
+     "9996",
+     "10006"
+    ],
+    2,
+    "100^2 - 2^2.",
+    null,
+    -1
+   ],
+   "removed_on": "2026-11-29",
+   "taken_from": "379d9d3",
+   "eligible_after": "2027-05-29"
+  },
+  {
+   "cls": "Class 9",
+   "level": 9,
+   "subject": "physics",
+   "row": 2237,
+   "group": "g2",
+   "group_pattern": "if the speed of a body becomes # times, its kinetic energy becomes",
+   "group_size": 3,
+   "kept": [
+    {
+     "cls": "Class 9",
+     "level": 9,
+     "row": 2230,
+     "question": "If the speed of a body becomes 3 times, its kinetic energy becomes:",
+     "options": [
+      "27 times",
+      "9 times",
+      "6 times",
+      "3 times"
+     ]
+    },
+    {
+     "cls": "Class 11",
+     "level": 11,
+     "row": 5519,
+     "question": "If the speed of a body becomes 2 times, its kinetic energy becomes:",
+     "options": [
+      "4 times",
+      "8 times",
+      "5 times",
+      "2 times"
+     ]
+    }
+   ],
+   "question": "If the speed of a body becomes 4 times, its kinetic energy becomes:",
+   "options": [
+    "16 times",
+    "64 times",
+    "8 times",
+    "4 times"
+   ],
+   "answer": 0,
+   "answer_text": "16 times",
+   "explanation": "KE ∝ v².",
+   "original_row": [
+    1,
+    "If the speed of a body becomes 4 times, its kinetic energy becomes:",
+    [
+     "16 times",
+     "64 times",
+     "8 times",
+     "4 times"
+    ],
+    0,
+    "KE ∝ v².",
+    null,
+    3
+   ],
+   "removed_on": "2026-11-29",
+   "taken_from": "379d9d3",
+   "eligible_after": "2027-05-29"
+  },
+  {
+   "cls": "IIT",
+   "level": 14,
+   "subject": "chemistry_x",
+   "row": 3350,
+   "group": "g3",
+   "group_pattern": "what is the shape of clf#",
+   "group_size": 2,
+   "kept": [
+    {
+     "cls": "Class 11",
+     "level": 11,
+     "row": 640,
+     "question": "What is the shape of ClF3?",
+     "options": [
+      "bent",
+      "linear",
+      "T-shaped",
+      "octahedral"
+     ]
+    }
+   ],
+   "question": "What is the shape of ClF₃?",
+   "options": [
+    "Trigonal planar",
+    "Trigonal pyramidal",
+    "Tetrahedral",
+    "T-shaped"
+   ],
+   "answer": 3,
+   "answer_text": "T-shaped",
+   "explanation": "Five electron pairs (3 bonds, 2 lone pairs in equatorial positions) leave a T shape.",
+   "original_row": [
+    5,
+    "What is the shape of ClF₃?",
+    [
+     "Trigonal planar",
+     "Trigonal pyramidal",
+     "Tetrahedral",
+     "T-shaped"
+    ],
+    3,
+    "Five electron pairs (3 bonds, 2 lone pairs in equatorial positions) leave a T shape.",
+    [
+     "ক্লোরিন ট্রাইফ্লুওরাইডের আকৃতি কী?",
+     [
+      "ত্রিকোণী সমতলীয়",
+      "ত্রিকোণী পিরামিডীয়",
+      "চতুস্তলকীয়",
+      "T-আকৃতি"
+     ],
+     "পাঁচ জোড়া ইলেকট্রন (3টি বন্ধন, নিরক্ষীয় অবস্থানে 2টি নিঃসঙ্গ জোড়) T আকার রাখে।"
+    ],
+    -1
+   ],
+   "removed_on": "2026-11-29",
+   "taken_from": "379d9d3",
+   "eligible_after": "2027-05-29"
+  },
+  {
+   "cls": "NIT",
+   "level": 13,
+   "subject": "chemistry",
+   "row": 4791,
+   "group": "g4",
+   "group_pattern": "what volume of # m naoh neutralises # ml of # m h#so#",
+   "group_size": 3,
+   "kept": [
+    {
+     "cls": "NIT",
+     "level": 13,
+     "row": 3541,
+     "question": "What volume of 0.1 M NaOH neutralises 25 mL of 0.1 M H₂SO₄?",
+     "options": [
+      "100 mL",
+      "51 mL",
+      "50 mL",
+      "25 mL"
+     ]
+    },
+    {
+     "cls": "NIT",
+     "level": 13,
+     "row": 3543,
+     "question": "What volume of 0.2 M NaOH neutralises 40 mL of 0.05 M H₂SO₄?",
+     "options": [
+      "20 mL",
+      "10 mL",
+      "40 mL",
+      "21 mL"
+     ]
+    }
+   ],
+   "question": "What volume of 0.1 M NaOH neutralises 20 mL of 0.05 M H2SO4?",
+   "options": [
+    "40 mL",
+    "5 mL",
+    "20 mL",
+    "10 mL"
+   ],
+   "answer": 2,
+   "answer_text": "20 mL",
+   "explanation": "H2SO4 gives 2 H+: 20 x 0.05 x 2 = 2 mmol; 2 / 0.1 = 20 mL.",
+   "original_row": [
+    1,
+    "What volume of 0.1 M NaOH neutralises 20 mL of 0.05 M H2SO4?",
+    [
+     "40 mL",
+     "5 mL",
+     "20 mL",
+     "10 mL"
+    ],
+    2,
+    "H2SO4 gives 2 H+: 20 x 0.05 x 2 = 2 mmol; 2 / 0.1 = 20 mL.",
+    null,
+    0
+   ],
+   "removed_on": "2026-11-29",
+   "taken_from": "379d9d3",
+   "eligible_after": "2027-05-29"
+  },
+  {
+   "cls": "NIT",
+   "level": 13,
+   "subject": "chemistry",
+   "row": 3570,
+   "group": "g5",
+   "group_pattern": "a weak acid with ka = #⁻# is present at #⁻# m. what is the ph of the solution",
+   "group_size": 3,
+   "kept": [
+    {
+     "cls": "NIT",
+     "level": 13,
+     "row": 3569,
+     "question": "A weak acid with Ka = 10⁻⁵ is present at 10⁻¹ M. What is the pH of the solution?",
+     "options": [
+      "5",
+      "4",
+      "3",
+      "1"
+     ]
+    },
+    {
+     "cls": "NIT",
+     "level": 13,
+     "row": 3571,
+     "question": "A weak acid with Ka = 10⁻⁴ is present at 10⁻² M. What is the pH of the solution?",
+     "options": [
+      "3",
+      "2",
+      "4",
+      "6"
+     ]
+    }
+   ],
+   "question": "A weak acid with Ka = 10⁻⁶ is present at 10⁻² M. What is the pH of the solution?",
+   "options": [
+    "5",
+    "4",
+    "2",
+    "6"
+   ],
+   "answer": 1,
+   "answer_text": "4",
+   "explanation": "[H⁺] = √(Ka C) = √(10⁻⁶ x 10⁻²) = 10⁻⁴, so pH = 4.",
+   "original_row": [
+    1,
+    "A weak acid with Ka = 10⁻⁶ is present at 10⁻² M. What is the pH of the solution?",
+    [
+     "5",
+     "4",
+     "2",
+     "6"
+    ],
+    1,
+    "[H⁺] = √(Ka C) = √(10⁻⁶ x 10⁻²) = 10⁻⁴, so pH = 4.",
+    [
+     "Ka = 10⁻⁶-এর একটা দুর্বল অ্যাসিড 10⁻² M ঘনমাত্রায় আছে। দ্রবণের pH কত?",
+     [
+      "5",
+      "4",
+      "2",
+      "6"
+     ],
+     "[H⁺] = √(Ka C) = √(10⁻⁶ x 10⁻²) = 10⁻⁴, তাই pH = 4।"
+    ],
+    5
+   ],
+   "removed_on": "2026-11-29",
+   "taken_from": "379d9d3",
+   "eligible_after": "2027-05-29"
+  },
+  {
+   "cls": "NIT",
+   "level": 13,
+   "subject": "math_x",
+   "row": 3844,
+   "group": "g6",
+   "group_pattern": "what is # + # + ... + #",
+   "group_size": 4,
+   "kept": [
+    {
+     "cls": "NIT",
+     "level": 13,
+     "row": 3843,
+     "question": "What is 1² + 2² + ... + 10²?",
+     "options": [
+      "385",
+      "55",
+      "3,025",
+      "395"
+     ]
+    },
+    {
+     "cls": "NIT",
+     "level": 13,
+     "row": 3960,
+     "question": "What is 1³ + 2³ + ... + 6³?",
+     "options": [
+      "91",
+      "216",
+      "435",
+      "441"
+     ]
+    }
+   ],
+   "question": "What is 1³ + 2³ + ... + 10³?",
+   "options": [
+    "385",
+    "1,000",
+    "3,015",
+    "3,025"
+   ],
+   "answer": 3,
+   "answer_text": "3,025",
+   "explanation": "Use [n(n + 1) ÷ 2]² with n = 10: 3025.",
+   "original_row": [
+    10,
+    "What is 1³ + 2³ + ... + 10³?",
+    [
+     "385",
+     "1,000",
+     "3,015",
+     "3,025"
+    ],
+    3,
+    "Use [n(n + 1) ÷ 2]² with n = 10: 3025.",
+    [
+     "1³ + 2³ + ... + 10³-এর মান কত?",
+     [
+      "385",
+      "1,000",
+      "3,015",
+      "3,025"
+     ],
+     "সূত্র [n(n + 1) ÷ 2]², n = 10 বসিয়ে: 3025।"
+    ],
+    -1
+   ],
+   "removed_on": "2026-11-29",
+   "taken_from": "379d9d3",
+   "eligible_after": "2027-05-29"
+  },
+  {
+   "cls": "NIT",
+   "level": 13,
+   "subject": "math_x",
+   "row": 3845,
+   "group": "g6",
+   "group_pattern": "what is # + # + ... + #",
+   "group_size": 4,
+   "kept": [
+    {
+     "cls": "NIT",
+     "level": 13,
+     "row": 3843,
+     "question": "What is 1² + 2² + ... + 10²?",
+     "options": [
+      "385",
+      "55",
+      "3,025",
+      "395"
+     ]
+    },
+    {
+     "cls": "NIT",
+     "level": 13,
+     "row": 3960,
+     "question": "What is 1³ + 2³ + ... + 6³?",
+     "options": [
+      "91",
+      "216",
+      "435",
+      "441"
+     ]
+    }
+   ],
+   "question": "What is 1² + 2² + ... + 20²?",
+   "options": [
+    "44,100",
+    "2,890",
+    "2,870",
+    "210"
+   ],
+   "answer": 2,
+   "answer_text": "2,870",
+   "explanation": "Use n(n + 1)(2n + 1) ÷ 6 with n = 20: 2870.",
+   "original_row": [
+    10,
+    "What is 1² + 2² + ... + 20²?",
+    [
+     "44,100",
+     "2,890",
+     "2,870",
+     "210"
+    ],
+    2,
+    "Use n(n + 1)(2n + 1) ÷ 6 with n = 20: 2870.",
+    [
+     "1² + 2² + ... + 20²-এর মান কত?",
+     [
+      "44,100",
+      "2,890",
+      "2,870",
+      "210"
+     ],
+     "সূত্র n(n + 1)(2n + 1) ÷ 6, n = 20 বসিয়ে: 2870।"
+    ],
+    -1
+   ],
+   "removed_on": "2026-11-29",
+   "taken_from": "379d9d3",
+   "eligible_after": "2027-05-29"
+  }
+ ]
+}
