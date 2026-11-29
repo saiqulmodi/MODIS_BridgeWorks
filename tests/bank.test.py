@@ -7,6 +7,8 @@ a byte-identical mirror), and the "before the cleanup" bank is commit 379d9d3. C
   5 groups over the limit, 1 group with identical numbers, 7 questions to remove;
 - the cleanup only emptied rows: same row count per class, the 7 archived rows are null now and nothing else changed;
   data/levels.json n and subject counts match the live rows; the archive holds each row exactly as it was;
+- the archive is archive/removed-duplicates.json at the repo root, outside the published docs/ and web/ (docs/ has
+  .nojekyll, so GitHub Pages serves every file in it), byte-identical to the file of commit d423ff4;
 - docs/data and web/data are byte-identical;
 - small fixture banks break each rule (and pass once fixed); the incoming-file mode catches a near-duplicate and a repeat.
 Everything temporary goes to a temp folder that is deleted at the end; the project is never written to.
@@ -55,8 +57,15 @@ try:
     check(code == 1 and "FAIL  a) rule 7" in out and "Class 8 row 3207" in out, "before the cleanup: the checker fails rule 7 and names class and row")
 
     # ---- the cleanup only emptied the archived rows; counts and archive agree with the data
-    arch = load(DATA, "archive", "removed-duplicates.json")
+    ARCH = os.path.join(HERE, "archive", "removed-duplicates.json")
+    arch = load(ARCH)
     gone = {(a["level"], a["row"]) for a in arch["questions"]}
+    moved = subprocess.run(["git", "-C", HERE, "show", "d423ff4:docs/data/archive/removed-duplicates.json"], capture_output=True, check=True).stdout
+    check(open(ARCH, "rb").read().replace(b"\r\n", b"\n") == moved, "archive/removed-duplicates.json is byte-identical to the archive of commit d423ff4")
+    published = [os.path.relpath(os.path.join(d, f), HERE) for pub in ("docs", "web") for d, _, fs in os.walk(os.path.join(HERE, pub))
+                 for f in fs if f == "removed-duplicates.json" or os.sep + "archive" + os.sep in os.sep + os.path.relpath(os.path.join(d, f), HERE)]
+    check(not published and not os.path.exists(os.path.join(DATA, "archive")) and not os.path.exists(os.path.join(HERE, "web", "data", "archive")),
+          "no archive under docs/ or web/ (docs/data/archive and web/data/archive are gone)" + (f" ({published})" if published else ""))
     check(arch["count"] == len(arch["questions"]) == 7 and arch["removed_on"] == "2026-11-29" and arch["eligible_after"] == "2027-05-29"
           and all(a["eligible_after"] == "2027-05-29" for a in arch["questions"]), "archive: 7 questions, removed_on 2026-11-29, eligible_after 2027-05-29")
     other, nulls, kept_ok = [], 0, True
@@ -86,7 +95,7 @@ try:
         diffs.extend(f for f in d.common_files if not filecmp.cmp(os.path.join(a, f), os.path.join(b, f), shallow=False))
         for s in d.common_dirs: cmpdir(os.path.join(a, s), os.path.join(b, s))
     cmpdir(DATA, os.path.join(HERE, "web", "data"))
-    check(not diffs, "docs/data and web/data are byte-identical (questions, levels, archive)" + (f" ({diffs[:5]})" if diffs else ""))
+    check(not diffs, "docs/data and web/data are byte-identical (questions, levels, books, handbook, projects)" + (f" ({diffs[:5]})" if diffs else ""))
 
     # ---- small fixture banks: one rule broken at a time, then fixed
     WORDS = "alpha beta gamma delta omega sigma theta kappa lambda zeta".split()
@@ -148,14 +157,36 @@ try:
     check(code == 1 and hit and os.path.join("docs", "sw.js") + " line 1: data/archive/removed-duplicates.json" in out, "fixture: an archive file in docs/sw.js fails")
     code, _, _ = case("guard only", bank("arch-ok", [(8, 100), (9, 100)]), "d)")
     check(code == 0, "fixture: ...the guard that keeps the archive out of the cache is allowed")
+    # the archive at the repo root, and a published copy of it in four ways
+    def with_archive(tag):
+        root = bank(tag, [(8, 100), (9, 100)]); os.makedirs(os.path.join(root, "archive"))
+        open(os.path.join(root, "archive", "removed-duplicates.json"), "w", encoding="utf-8").write('{"questions": []}\n')
+        return root
+    code, _, _ = case("root archive", with_archive("arch-root"), "d)")
+    check(code == 0, "fixture: the archive at the repo root (archive/), outside docs/ and web/, passes")
+    root = with_archive("arch-ref")
+    open(os.path.join(root, "docs", "index.html"), "w", encoding="utf-8").write("<a href='archive/removed-duplicates.json'>x</a>")
+    code, out, hit = case("archive path in index.html", root, "d)")
+    check(code == 1 and hit and os.path.join("docs", "index.html") + " line 1: archive/removed-duplicates.json" in out, "fixture: the archive path in docs/index.html fails")
+    for tag, rel, label in [("arch-docs", ("docs", "data", "archive", "removed-duplicates.json"), "a copy in docs/data/archive/"),
+                            ("arch-web", ("web", "data", "archive", "removed-duplicates.json"), "a copy in web/data/archive/"),
+                            ("arch-renamed", ("docs", "data", "extra.json"), "a renamed byte-identical copy in docs/data/")]:
+        root = with_archive(tag); os.makedirs(os.path.join(root, *rel[:-1]), exist_ok=True)
+        shutil.copyfile(os.path.join(root, "archive", "removed-duplicates.json"), os.path.join(root, *rel))
+        code, out, hit = case(tag, root, "d)")
+        check(code == 1 and hit and "/".join(rel) + " is published" in out, f"fixture: {label} fails rule d)")
+    root = bank("arch-inside", [(8, 100), (9, 100)]); os.makedirs(os.path.join(root, "docs", "old"))
+    open(os.path.join(root, "docs", "old", "removed.json"), "w", encoding="utf-8").write('{"questions": []}\n')
+    code, out = run("--root", root, "--archive", os.path.join(root, "docs", "old"))
+    check(code == 1 and "is inside the published folder docs/" in out, "fixture: an archive folder inside docs/ fails rule d)")
     code, out = run("--root", HERE)
-    check("PASS  d)" in out, "real docs/ and web/ sw.js, index.html and js/*.js: no archive file referenced")
+    check("PASS  d)" in out, "real repo: no archive file referenced by docs/ or web/ code, and none published under docs/ or web/")
 
     # ---- incoming file of new questions (future hub import)
     root = bank("incoming", [(8, 100), (9, 100)], {8: [Q("A beam of 2 m carries 5 kN")]})
-    os.makedirs(os.path.join(root, "docs", "data", "archive"))
+    os.makedirs(os.path.join(root, "archive"))
     json.dump({"eligible_after": "2027-05-29", "questions": [{"cls": "Class 9", "row": 7, "question": "A truss of 6 panels spans 30 m"}]},
-              open(os.path.join(root, "docs", "data", "archive", "removed.json"), "w", encoding="utf-8"))
+              open(os.path.join(root, "archive", "removed.json"), "w", encoding="utf-8"))
     inc = os.path.join(TMP, "incoming.json")
     json.dump({"q": ["A beam of 8 m carries 1 kN", "How does a suspension cable hold the deck"]}, open(inc, "w", encoding="utf-8"))
     code, out = run("--root", root, "--incoming", inc)

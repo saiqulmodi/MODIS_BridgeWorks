@@ -2,7 +2,8 @@
 
 BridgeWorks copy of FAILSPAN tools/check_bank.py (FAILSPAN commit 46c8a77). Only the settings block differs: the
 published game is docs/ (web/ is a byte-identical mirror), so the bank is docs/data and the game files are docs/ and
-web/; ARCHIVE_REF is how those files would name the archive folder (it is "data/archive" in FAILSPAN too).
+web/. The archive lives at the repo root (archive/), outside both: docs/ has .nojekyll, so GitHub Pages would serve
+any file put there, and rule d) also fails when a file under docs/ or web/ is the archive.
 
     python tools/check_bank.py                      # check the shipped bank (docs/data/q/*.json, docs/data/levels.json)
     python tools/check_bank.py --incoming new.json  # also check a file of new questions against the bank and archive
@@ -14,6 +15,8 @@ Rules checked:
   c) every live question has OPTIONS options and an answer index that points at one of them;
   d) no file under the archive folder is referenced by the game code (CODE_FILES). The service worker's guard that
      keeps the archive OUT of the cache names the folder itself ("/data/archive/"), and that is allowed.
+     BridgeWorks: also no file under the published folders (PUBLISHED_DIRS) is the archive: none sits in an archive
+     folder, has an archive file's name, or has an archive file's bytes; and the archive folder is not inside them.
 Exit code 0 when every rule passes, 1 when one is broken (each problem is listed with its group, class and row).
 
 Reusable by the other games: everything game-specific is a setting below or a command-line option.
@@ -33,8 +36,9 @@ LEVELS_FILE = "levels.json"           # in DATA_DIR: {"levels": [{LEVEL_KEY: ...
 QUESTION_DIR = "q"                    # in DATA_DIR: <level>.json = {"s": [subjects], "q": [row or null, ...]}
 LEVEL_KEY, NAME_KEY = "l", "name"
 ROW_SUBJECT, ROW_QUESTION, ROW_OPTIONS, ROW_ANSWER = 0, 1, 2, 3     # a row: [subject, question, options, answer, why, bengali, chapter]
-ARCHIVE_DIR = "docs/data/archive"     # relative to ROOT; removed questions, never shipped (mirrored in web/data/archive)
-ARCHIVE_REF = "data/archive"          # the archive folder as the game files (served from docs/ or web/) would name it
+ARCHIVE_DIR = "archive"               # relative to ROOT; removed questions, never shipped: outside docs/ and web/
+ARCHIVE_REF = r"(?:data/)?archive"    # the archive folder as a game file would name it ("archive/..." or "data/archive/...")
+PUBLISHED_DIRS = ["docs", "web"]      # relative to ROOT; docs/ is what GitHub Pages serves, web/ its mirror
 CODE_FILES = ["docs/sw.js", "docs/index.html", "docs/js/*.js",
               "web/sw.js", "web/index.html", "web/js/*.js"]          # relative to ROOT
 MAX_SIMILAR = 2
@@ -131,9 +135,10 @@ def check_rows(qs, options):
 
 
 def check_archive_refs(root, archive_dir, code_files):
-    """No game file references a file under the archive folder (the folder name alone, as an exclusion, is allowed)."""
-    rel = ARCHIVE_REF                 # FAILSPAN: the archive path relative to ROOT, which is the same "data/archive"
-    pattern = re.compile(re.escape(rel) + r"/[^\s\"'`)\]]+")
+    """No game file references a file under the archive folder (the folder name alone, as an exclusion, is allowed),
+    and no file under PUBLISHED_DIRS is the archive (BridgeWorks: docs/ is served as it is, .nojekyll)."""
+    names = sorted({os.path.basename(p) for p in glob.glob(os.path.join(archive_dir, "*.json"))})
+    pattern = re.compile(ARCHIVE_REF + r"/[^\s\"'`)\]]+" + "".join("|" + re.escape(n) for n in names))
     out = []
     for spec in code_files:
         for path in sorted(glob.glob(os.path.join(root, spec))):
@@ -141,6 +146,23 @@ def check_archive_refs(root, archive_dir, code_files):
                 for n, line in enumerate(f, 1):
                     for m in pattern.finditer(line):
                         out.append(f"{os.path.relpath(path, root)} line {n}: {m.group(0)}")
+    # the archive itself must not be published: not inside a published folder, and no copy of it there
+    archive_abs = os.path.normcase(os.path.abspath(archive_dir))
+    blobs = {}
+    for p in glob.glob(os.path.join(archive_dir, "*.json")):
+        with open(p, "rb") as f:
+            blobs.setdefault(os.path.getsize(p), set()).add(f.read())
+    for pub in PUBLISHED_DIRS:
+        pub_abs = os.path.normcase(os.path.abspath(os.path.join(root, pub)))
+        if archive_abs == pub_abs or archive_abs.startswith(pub_abs + os.sep):
+            out.append(f"the archive folder {os.path.relpath(archive_dir, root)} is inside the published folder {pub}/")
+        for dirpath, dirs, files in os.walk(os.path.join(root, pub)):
+            for name in files:
+                path = os.path.join(dirpath, name)
+                rel = os.path.relpath(path, root).replace(os.sep, "/")
+                same = os.path.getsize(path) in blobs and open(path, "rb").read() in blobs[os.path.getsize(path)]
+                if "/archive/" in "/" + rel or name in names or same:
+                    out.append(f"{rel} is published: " + ("a copy of the archive" if same else "an archive file"))
     return out
 
 
@@ -195,7 +217,7 @@ def main(argv=None):
          f"{over} groups over the limit, {repeats} groups with identical numbers, {remove:,} questions a cleanup would remove"),
         (f"b) rule 9: at least {a.min_per_class} live questions per class", check_sizes(classes, a.min_per_class), ""),
         (f"c) {a.options} options and a valid answer index", check_rows(qs, a.options), ""),
-        (f"d) archive ({os.path.relpath(archive_dir, a.root)}) not referenced by {', '.join(CODE_FILES)}",
+        (f"d) archive ({os.path.relpath(archive_dir, a.root)}) not referenced by {', '.join(CODE_FILES)}, not under {', '.join(p + '/' for p in PUBLISHED_DIRS)}",
          check_archive_refs(a.root, archive_dir, CODE_FILES), ""),
     ]
     if a.incoming:
