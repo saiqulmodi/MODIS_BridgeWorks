@@ -22,6 +22,8 @@
     "All": "সব", "🌉 Bridge quiz": "🌉 সেতু কুইজ",
     // ---- question card ----
     "Loading {name} questions…": "{name}-এর প্রশ্ন লোড হচ্ছে…", "No questions here yet.": "এখানে এখনো প্রশ্ন নেই।",
+    "This class needs an internet connection the first time you open it.": "প্রথমবার খোলার সময় এই শ্রেণির জন্য ইন্টারনেট সংযোগ লাগবে।",
+    "🔄 Retry": "🔄 আবার চেষ্টা করো",
     "right = +{n} parts": "ঠিক = +{n} যন্ত্রাংশ", "Daily challenge: {a}/{b} right today": "দৈনিক চ্যালেঞ্জ: আজ {a}/{b} ঠিক",
     "Daily challenge done ✓": "দৈনিক চ্যালেঞ্জ শেষ ✓", "✓ Right! +{n} parts.": "✓ ঠিক! +{n} যন্ত্রাংশ।",
     "✗ Answer: {a}.": "✗ উত্তর: {a}।", "Next ▶": "পরের ▶", "🔈 Read": "🔈 পড়ে শোনাও", "Auto-read": "নিজে পড়বে",
