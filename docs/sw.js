@@ -1,13 +1,13 @@
 // Offline once loaded: the game files are cached on install; each class's questions are cached the first time it opens.
 const CACHE = "bridgeworks-campus-v16";
 const CORE = ["./", "index.html", "js/truss.js", "js/i18n.js", "js/intro.js", "js/game.js", "data/levels.json", "data/projects.json", "favicon.png"];
-// then every class's questions and the handbook (about 5.9 MB), best effort, so classes never opened still work offline;
+// then every class's questions, the handbook, the book list and the other game's icon (about 5.9 MB), best effort, so classes never opened still work offline;
 // "reload" (core files too) skips the browser's HTTP cache so a new version never stores stale copies
 const fresh = url => new Request(url, { cache: "reload" });
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(fresh))     // must all succeed, as before
     .then(() => c.match("data/levels.json").then(r => r.json())
-      .then(lv => Promise.allSettled(lv.levels.map(l => `data/q/${l.l}.json`).concat(["data/handbook.json"]).map(u => c.add(fresh(u)))))
+      .then(lv => Promise.allSettled(lv.levels.map(l => `data/q/${l.l}.json`).concat(["data/handbook.json", "data/books.json", "other-game.png"]).map(u => c.add(fresh(u)))))
       .catch(() => {})))                                                  // extras never fail the install
     .then(() => self.skipWaiting()));
 });
