@@ -1,0 +1,71 @@
+{
+  "comment": "What commit ff75bfe's unlock rule (openShare, HALF_AT, previewState, start handling) opens for each fixture, read by running that code in headless Chromium (tests/make_old_saves.py). 'full' = every question, 'half' = every second question (row index even), 'preview only' = locked but 5 timed preview questions can be tried, 'locked' = preview used up, 'come back later'. 'at' = the fixed clock used (ms); 'screen' = what the game shows after the intro.",
+  "fixtures": {
+    "class10": {
+      "in_preview_window": {
+        "at": 1795988713446.0,
+        "screen": "world",
+        "classes": {
+          "Class 8": "full",
+          "Class 9": "full",
+          "Class 10": "full",
+          "Class 11": "half",
+          "Class 12": "locked",
+          "BE": "preview only",
+          "NIT": "preview only",
+          "IIT": "preview only",
+          "Expert Engineer": "preview only"
+        }
+      },
+      "after_5_hours": {
+        "at": 1796006713446.0,
+        "screen": "world",
+        "classes": {
+          "Class 8": "full",
+          "Class 9": "full",
+          "Class 10": "full",
+          "Class 11": "half",
+          "Class 12": "preview only",
+          "BE": "preview only",
+          "NIT": "preview only",
+          "IIT": "preview only",
+          "Expert Engineer": "preview only"
+        }
+      }
+    },
+    "start-1": {
+      "now": {
+        "at": null,
+        "screen": "start",
+        "classes": {
+          "Class 8": "full",
+          "Class 9": "full",
+          "Class 10": "half",
+          "Class 11": "preview only",
+          "Class 12": "preview only",
+          "BE": "preview only",
+          "NIT": "preview only",
+          "IIT": "preview only",
+          "Expert Engineer": "preview only"
+        }
+      }
+    },
+    "class12": {
+      "now": {
+        "at": null,
+        "screen": "world",
+        "classes": {
+          "Class 8": "full",
+          "Class 9": "full",
+          "Class 10": "full",
+          "Class 11": "full",
+          "Class 12": "full",
+          "BE": "preview only",
+          "NIT": "preview only",
+          "IIT": "preview only",
+          "Expert Engineer": "preview only"
+        }
+      }
+    }
+  }
+}
