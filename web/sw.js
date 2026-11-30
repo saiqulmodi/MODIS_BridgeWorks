@@ -1,6 +1,6 @@
 // Offline once loaded: the game files are cached on install; each class's questions are cached the first time it opens.
-const CACHE = "bridgeworks-campus-v17";
-const CORE = ["./", "index.html", "js/truss.js", "js/i18n.js", "js/intro.js", "js/game.js", "data/levels.json", "data/projects.json", "favicon.png"];
+const CACHE = "bridgeworks-campus-v18";
+const CORE = ["./", "index.html", "js/truss.js", "js/i18n.js", "js/intro.js", "js/unlock.js", "js/game.js", "data/levels.json", "data/projects.json", "favicon.png"];
 // then every class's questions, the handbook, the book list and the other game's icon (about 5.9 MB), best effort, so classes never opened still work offline;
 // "reload" (core files too) skips the browser's HTTP cache so a new version never stores stale copies
 const fresh = url => new Request(url, { cache: "reload" });
