@@ -12,7 +12,7 @@
     "Every class has its own building on the road. Answer your class's questions to earn parts, then build a real-physics bridge and test it with traffic. Easy bridges first, tougher ones as you climb.":
       "রাস্তার ধারে প্রতিটি শ্রেণির নিজের ভবন। নিজের শ্রেণির প্রশ্নের উত্তর দিয়ে যন্ত্রাংশ জেতো, তারপর আসল পদার্থবিজ্ঞানের সেতু বানিয়ে গাড়ি চালিয়ে পরীক্ষা করো। প্রথমে সহজ সেতু, যত উপরে উঠবে তত কঠিন।",
     "Which class are you in?": "তুমি কোন শ্রেণিতে পড়ো?",
-    "Buildings up to your class open now; build a bridge to open the next one.": "তোমার শ্রেণি পর্যন্ত ভবন এখনই খোলা; সেতু বানালে পরের ভবন খুলবে।",
+    "Your class opens fully now; every class above it opens 10 questions at a time as you answer right.": "তোমার শ্রেণি এখনই পুরো খোলা; ঠিক উত্তর দিলে উপরের প্রতিটি শ্রেণিতে একবারে 10টি করে প্রশ্ন খোলে।",
     "◀ World": "◀ ক্যাম্পাস", "🧭 Guide": "🧭 নির্দেশিকা", "📋 Q&A Bank": "📋 প্রশ্নব্যাংক",
     "Swipe or drag to move along the road · tap a building to enter": "রাস্তা ধরে যেতে সোয়াইপ বা টেনে আনো · ভবনে ঢুকতে ট্যাপ করো",
     "🏆 Weekly challenge": "🏆 সাপ্তাহিক চ্যালেঞ্জ",
@@ -75,8 +75,8 @@
       "পুরোনো ব্রিজওয়ার্কস লেভেলের ২০০টি উত্তর: ট্রাস, বিম, বাতাস, ভূমিকম্প আর টাকার পদার্থবিজ্ঞান।",
     "{a} of 9 bridges built · {b} of 27 stars · {c} right answers · best score {d} · 🔥 {e}-day streak":
       "৯টির মধ্যে {a}টি সেতু তৈরি · ২৭টির মধ্যে {b}টি তারা · {c}টি ঠিক উত্তর · সেরা স্কোর {d} · 🔥 {e} দিনের ধারা",
-    "My class:": "আমার শ্রেণি:", "- buildings up to your class are open.": "- তোমার শ্রেণি পর্যন্ত ভবন খোলা।",
-    "Done": "ঠিক আছে", "Class saved": "শ্রেণি সংরক্ষিত", "📄 Report card": "📄 রিপোর্ট কার্ড",
+    "My class:": "আমার শ্রেণি:", "- your class opens fully; classes above it open 10 questions at a time.": "- তোমার শ্রেণি পুরো খোলা; উপরের শ্রেণিগুলো একবারে 10টি করে প্রশ্ন খোলে।",
+    "Done": "ঠিক আছে", "📄 Report card": "📄 রিপোর্ট কার্ড",
     "📄 Report card - {d}": "📄 রিপোর্ট কার্ড - {d}", "Building": "ভবন", "Stars": "তারা", "Bridge": "সেতু", "Right answers": "ঠিক উত্তর",
     "Mastery": "দক্ষতা", "Bridge quiz": "সেতু কুইজ", "Best parts": "সেরা যন্ত্রাংশ", "built": "তৈরি", "not yet": "এখনো নয়",
     "🖨 Print / Save PDF": "🖨 প্রিন্ট / PDF", "📋 Copy text": "📋 লেখা কপি", "Copied": "কপি হয়েছে",
@@ -93,25 +93,25 @@
     "Weekly challenge: parts are free. Build with as few parts as you can, then Test.": "সাপ্তাহিক চ্যালেঞ্জ: যন্ত্রাংশ বিনামূল্যে। যত কম পারো যন্ত্রাংশে বানাও, তারপর পরীক্ষা করো।",
     "New badge: {s}": "নতুন ব্যাজ: {s}",
     // ---- locked buildings: 5 free questions, then wait or clear the class before ----
-    "You tried {n} questions of {a}. Come back in {w} for {n} more,": "তুমি {a}-এর {n}টি প্রশ্ন চেষ্টা করেছ। আরও {n}টির জন্য {w} পরে ফিরে এসো,",
     "or clear {b}: build its bridge and get {g} right answers.": "অথবা {b} শেষ করো: তার সেতু বানাও আর {g}টি ঠিক উত্তর দাও।",
     "{b}: bridge {x} · right answers {r}/{g}": "{b}: সেতু {x} · ঠিক উত্তর {r}/{g}",
-    "Go to {b}": "{b}-এ যাও", "Try {n} free questions": "{n}টি প্রশ্ন বিনামূল্যে", "Back in {w}": "{w} পরে খুলবে",
+    "Go to {b}": "{b}-এ যাও",
     "Preview: {n} free questions left. Clear {b} to build here.": "ঝলক: আর {n}টি প্রশ্ন বিনামূল্যে। এখানে বানাতে {b} শেষ করো।",
     "{a} is now open!": "{a} এখন খোলা!", "To clear": "শেষ করতে",
     "Get {n} more right answers here to clear this class and open the next building.": "এই শ্রেণি শেষ করে পরের ভবন খুলতে এখানে আরও {n}টি ঠিক উত্তর দাও।",
     "Clear a class (bridge + {g} right answers) to open the next one. Locked buildings let you try {n} questions every {h} hours.":
       "একটি শ্রেণি শেষ করো (সেতু + {g}টি ঠিক উত্তর), তাহলে পরেরটি খুলবে। বন্ধ ভবনে প্রতি {h} ঘণ্টায় {n}টি প্রশ্ন চেষ্টা করা যায়।",
-    // ---- the 50% opening rule ----
-    "or answer {h}% of {b}'s questions right to open half of this class (now {c}%).": "অথবা এই শ্রেণির অর্ধেক খুলতে {b}-এর {h}% প্রশ্নের ঠিক উত্তর দাও (এখন {c}%)।",
-    "Half open": "অর্ধেক খোলা", "{a} is now half open!": "{a} এখন অর্ধেক খোলা!", "{a} is now fully open!": "{a} এখন পুরো খোলা!",
+    // ---- what is open (js/unlock.js, the FAILSPAN wording) ----
+    "Start at {a}? {a} opens fully. Each class above it opens 10 questions at a time as you answer right.": "{a} থেকে শুরু করবে? {a} পুরো খুলে যাবে। এর উপরের প্রতিটি শ্রেণিতে ঠিক উত্তর দিলে একবারে 10টি করে প্রশ্ন খুলবে।",
+    "Warning: the classes below {a} ({b}) will be locked and can never be opened later.": "সতর্কতা: {a}-এর নিচের শ্রেণিগুলো ({b}) বন্ধ হয়ে যাবে এবং পরে আর কখনও খোলা যাবে না।",
+    "Yes, start at {a}": "হ্যাঁ, {a} থেকে শুরু করো", "Choose again": "আবার বেছে নাও",
+    "{a} is locked for good: you started at {b}, so the classes below it stay closed.": "{a} চিরতরে বন্ধ: তুমি {b} থেকে শুরু করেছ, তাই এর নিচের শ্রেণিগুলো বন্ধই থাকবে।",
+    "{o} of {n} questions open. Every 10 right answers in {b} open 10 more here; {f} open all of it (now {c} right).": "{n}টি প্রশ্নের মধ্যে {o}টি খোলা। {b}-এ প্রতি 10টি ঠিক উত্তরে এখানে আরও 10টি খোলে; {f}টিতে পুরোটা খুলে যায় (এখন {c}টি ঠিক)।",
+    "{o} of {n} open": "{n}টির মধ্যে {o}টি খোলা", "Half": "অর্ধেক", "{a}: {n} more questions open!": "{a}: আরও {n}টি প্রশ্ন খুলল!",
+    "Answer questions here: every 10 right open 10 more questions of the next class, {f} open it fully. Now {c} right.": "এখানে প্রশ্নের উত্তর দাও: প্রতি 10টি ঠিক উত্তরে পরের শ্রেণির আরও 10টি প্রশ্ন খোলে, {f}টিতে পুরোটা খোলে। এখন {c}টি ঠিক।",
+    "Every class above yours shows 10 questions. Every 10 right answers in the class before it open 10 more; 100 right open it fully.": "তোমার শ্রেণির উপরের প্রতিটি শ্রেণিতে 10টি প্রশ্ন খোলা থাকে। তার আগের শ্রেণিতে প্রতি 10টি ঠিক উত্তরে আরও 10টি খোলে; 100টি ঠিক হলে পুরোটা খুলে যায়।",
+    "Half open": "অর্ধেক খোলা", "{a} is now fully open!": "{a} এখন পুরো খোলা!",
     "covered {c}% of {n} questions · bridge quiz {b}/{q}": "{n}টি প্রশ্নের {c}% শেষ · সেতু কুইজ {b}/{q}",
-    "Preview: {n} free questions left. Answer {h}% of {b} right to open half of this class (now {c}%).":
-      "ঝলক: আর {n}টি প্রশ্ন বিনামূল্যে। এই শ্রেণির অর্ধেক খুলতে {b}-এর {h}% প্রশ্নের ঠিক উত্তর দাও (এখন {c}%)।",
-    "Answer questions here: at {h}% the next class opens halfway, at 100% fully. Now {c}%.":
-      "এখানে প্রশ্নের উত্তর দাও: {h}% হলে পরের শ্রেণি অর্ধেক খুলবে, ১০০% হলে পুরো। এখন {c}%।",
-    "Answer {a}% of a class's questions right and the next class opens halfway; 100% opens it fully. Locked buildings let you try {n} questions every {h} hours.":
-      "কোনো শ্রেণির {a}% প্রশ্নের ঠিক উত্তর দিলে পরের শ্রেণি অর্ধেক খুলবে; ১০০% হলে পুরো খুলবে। বন্ধ ভবনে প্রতি {h} ঘণ্টায় {n}টি প্রশ্ন চেষ্টা করা যায়।",
     "Covered": "শেষ হয়েছে",
     "The way to your destination": "তোমার গন্তব্যের পথ", "Skip ▶": "এড়িয়ে যাও ▶",
     // ---- badges ----
