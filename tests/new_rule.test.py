@@ -77,7 +77,7 @@ for root in (DOCS, WEB):
     check(sha(os.path.join(root, "js", "unlock.js")) == UNLOCK_SHA, f"{os.path.basename(root)}/js/unlock.js is FAILSPAN's, byte-identical")
 for f in ["index.html", "sw.js", "js/game.js", "js/i18n.js", "js/unlock.js", "js/truss.js", "js/intro.js", "data/levels.json"]:
     check(open(os.path.join(DOCS, f), "rb").read() == open(os.path.join(WEB, f), "rb").read(), f"docs/{f} and web/{f} are identical")
-sw = open(os.path.join(DOCS, "sw.js"), encoding="utf-8").read()
+sw = subprocess.run(["git", "-C", L.REPO, "show", "b21990b:docs/sw.js"], check=True, capture_output=True).stdout.decode("utf-8")   # release 2's sw.js (release 3 is checked by tests/sw_cache.test.js)
 old_sw = subprocess.run(["git", "-C", L.REPO, "show", "178332e:docs/sw.js"], check=True, capture_output=True).stdout.decode("utf-8")
 check(old_sw.replace("bridgeworks-campus-v17", "bridgeworks-campus-v18").replace('"js/intro.js", "js/game.js"', '"js/intro.js", "js/unlock.js", "js/game.js"') == sw,
       "sw.js: only js/unlock.js added to the core files and the cache name v17 -> v18")

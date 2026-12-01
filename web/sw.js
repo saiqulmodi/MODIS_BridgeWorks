@@ -1,5 +1,5 @@
 // Offline once loaded: the game files are cached on install; each class's questions are cached the first time it opens.
-const CACHE = "bridgeworks-campus-v18";
+const CACHE = "bridgeworks-campus-v19";
 const CORE = ["./", "index.html", "js/truss.js", "js/i18n.js", "js/intro.js", "js/unlock.js", "js/game.js", "data/levels.json", "data/projects.json", "favicon.png"];
 // then every class's questions, the handbook, the book list and the other game's icon (about 5.9 MB), best effort, so classes never opened still work offline;
 // "reload" (core files too) skips the browser's HTTP cache so a new version never stores stale copies
@@ -12,7 +12,8 @@ self.addEventListener("install", e => {
     .then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  // only this game's old caches: FAILSPAN (setu-shilpa-*) and EcosSynthetica (ecos-*) share this site and keep theirs
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith("bridgeworks-campus-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
