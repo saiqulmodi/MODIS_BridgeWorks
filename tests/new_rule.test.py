@@ -377,6 +377,7 @@ def run(pw, dev):
             for _ in range(10): answer(p)
             a9 = p.evaluate("() => window.__newRule.lname(window.__newRule.LV()[1])")
             got["more"] = next((t.strip().lstrip("🔓").strip() for t in toasts(p, a9) if t.strip().startswith("🔓")), "")
+            if p.locator("#tab-build").is_visible(): p.wait_for_timeout(1700); p.locator("#tab-build").click()   # phones: the tools are on the Build tab (after the 1 s flash)
             for _ in range(6):
                 p.locator("#toolbar button", has_text="▶").click(); p.wait_for_timeout(100)
             p.locator("#toolbar button.go").click(); p.wait_for_selector("#modal.show", timeout=30000)

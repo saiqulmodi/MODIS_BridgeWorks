@@ -143,6 +143,108 @@ input[type=search] { font: inherit; background: var(--panel); color: var(--text)
   .classbar .title b { font-size: 16px; }
   .classbar button { padding: 6px 9px; }
 }
+/* class screen, no scrolling: two tabs (❓ Questions / 🌉 Build) on phones, both side by side on a computer */
+#card { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+#card[hidden], #tabs[hidden] { display: none; }
+#card .opts { flex: 0 0 auto; }
+#tabs { display: flex; gap: 6px; flex: 1 1 auto; justify-content: flex-end; }
+#tabs button { min-height: 44px; padding: 6px 14px; font-weight: 700; white-space: nowrap; }
+#buildwrap .gain { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); padding: 10px 20px; border-radius: 14px; background: #052e16;
+  border: 2px solid var(--good); color: #bbf7d0; font-size: 22px; font-weight: 900; pointer-events: none; animation: gainPop 1s ease-out forwards; z-index: 2; }
+@keyframes gainPop { 0% { opacity: 0; transform: translate(-50%, -20%) scale(.6); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+  75% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -80%) scale(1); } }
+@media (max-width: 999px), (max-height: 599px) {
+  #screen-class { overflow: hidden; }
+  #screen-class[data-tab=q] #buildwrap, #screen-class[data-tab=q] #toolbar { display: none; }
+  #screen-class[data-tab=b] #card { display: none; }
+  #buildwrap { flex: 1 1 auto; min-height: 0; margin-bottom: 0; }
+  #build { flex: 1 1 auto; height: auto; min-height: 0; }
+  #card { margin-top: 2px; }
+  #toolbar { flex-wrap: wrap; overflow: visible; }
+}
+@media (max-height: 599px) and (orientation: landscape) {
+  .classbar { padding: 4px 10px; flex-wrap: nowrap; }
+  .classbar .title { min-width: 0; overflow: hidden; }
+  .classbar .title b { font-size: 16px; }
+  .classbar .title small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .classbar > button { padding: 6px 9px; white-space: nowrap; }
+  #tabs { flex: 0 0 auto; }
+  #chips { padding-bottom: 4px; }
+  #card { padding: 6px 10px; }
+  #card .q { margin: 4px 0 6px; font-size: 15px; }
+  #card .opts button { min-height: 44px; padding: 4px 10px; }
+  #card .exp { margin-top: 6px; }
+}
+/* 25-Dec: Next stays at the bottom of the card; only the text above it scrolls, and only when it cannot fit */
+#card { position: relative; }
+#card .cbody { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; margin: 0 -10px; padding: 2px 10px; }     /* side room: a right answer pops and glows a little wider */
+#card .cfoot { flex: 0 0 auto; display: flex; justify-content: flex-end; }
+#card .cfoot button { min-height: 44px; min-width: 110px; margin-top: 8px; font-weight: 700; }
+#card .exp:empty { margin: 0; }
+#card.more::after { content: "▼"; position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); width: 34px; height: 22px; line-height: 22px; text-align: center; font-size: 13px;
+  border-radius: 11px; background: var(--accent); color: #fff; pointer-events: none; }
+/* 25-Dec: phones. The Build tab gives its room to the bridge (about 230 px on every phone): money on its own line, one row of
+   buttons, tools in three rows, short info (tap it for all of it). Subjects and Q&A Bank belong to Questions, the Guide to Build. */
+@media (max-width: 560px) {
+  #hud { padding: 4px 8px; gap: 4px 6px; }
+  #hud .stats { flex: 1 0 100%; flex-wrap: nowrap; overflow: hidden; justify-content: space-between; }
+  #hud button { flex: 1 1 0; min-height: 40px; padding: 4px 2px; }
+  .classbar { padding: 4px 8px; gap: 6px; }
+  .classbar button { min-height: 44px; }
+  .classbar .title { min-width: 90px; }
+  .classbar .title small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .classbar .title { overflow: hidden; }
+  #tabs { flex: 1 0 100%; }
+  #tabs button { flex: 1 1 0; }
+  #chips button { min-height: 36px; }
+  #screen-class[data-tab=b] #chips, #screen-class[data-tab=b] #btn-bank { display: none; }
+  #buildinfo { position: relative; flex: 0 0 auto; height: 66px; padding: 0; pointer-events: auto; cursor: pointer; z-index: 1; }
+  #buildinfo .in { position: absolute; left: 0; right: 0; top: 0; padding: 4px 24px 3px 8px; background: #0f172a; font-size: 12px; line-height: 15px; }
+  #buildinfo .in::after { content: "▾"; position: absolute; right: 7px; top: 4px; font-size: 15px; color: var(--accent2); }
+  #buildinfo .goal { font-size: 12.5px; }
+  #buildinfo:not(.open) .goal, #buildinfo:not(.open) .parts { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #buildinfo:not(.open) .msg { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  #buildinfo.hasmsg:not(.open) .goal { display: none; }
+  #buildinfo.hasmsg:not(.open) .msg { -webkit-line-clamp: 3; }
+  #buildinfo.open .in { border-bottom: 1px solid var(--accent2); box-shadow: 0 8px 18px rgba(0,0,0,.6); }
+  #buildinfo.open .in::after { content: "▴"; }
+  #toolbar { gap: 3px 5px; padding: 4px 8px; }
+  #toolbar button { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 2px; font-size: 12.5px; line-height: 1.1; white-space: normal; }
+  #toolbar .sep { flex: 0 0 100%; width: auto; height: 0; margin: 0; }
+  #toolbar .sep:nth-of-type(2) { display: none; }
+  #toolbar .ico span { display: none; }
+}
+/* short phones: the class buttons share one row; the shortest also give the top bar's room to the bridge */
+@media (max-width: 560px) and (max-height: 640px) {
+  .classbar { flex-wrap: nowrap; }
+  #screen-class:not(.weekly) .classbar .title { display: none; }
+  .classbar button { padding: 4px 6px; font-size: 13px; white-space: nowrap; min-width: 0; }
+  .classbar > button { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
+  #screen-class[data-tab=q] #btn-guide { display: none; }
+  #tabs { flex: 1 1 auto; gap: 5px; }
+  #tabs button { flex: 1 1 auto; padding: 4px 6px; }
+}
+@media (max-width: 340px) and (max-height: 640px) {
+  .classbar { gap: 4px; padding: 4px 6px; }
+  .classbar button { font-size: 12.5px; padding: 4px 3px; }
+  .classbar > button { flex: 0 0 auto; }
+  #tabs { gap: 4px; min-width: 0; }
+  #tabs button { padding: 4px 2px; }
+}
+@media (max-width: 560px) and (max-height: 540px) {
+  #app[data-tab=b] #hud { display: none; }
+}
+@media (min-width: 1000px) and (min-height: 600px) {
+  #tabs { display: none !important; }
+  #screen-class.show { display: grid; grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); grid-template-rows: auto auto minmax(0, 1fr) auto; }
+  .classbar, #chips { grid-column: 1 / -1; }
+  #buildwrap { grid-column: 1; grid-row: 3; min-height: 0; }
+  #toolbar { grid-column: 1; grid-row: 4; flex-wrap: wrap; overflow: visible; }
+  #card { grid-column: 2; grid-row: 3 / 5; margin: 0 10px 10px 0; }
+  #card .opts { grid-template-columns: 1fr; }
+  #screen-class.weekly #buildwrap, #screen-class.weekly #toolbar { grid-column: 1 / -1; }
+  #screen-class.weekly #buildwrap { margin-right: 10px; }
+}
 </style>
   <style>/* report-print */ @media print { body * { visibility: hidden !important; } #modal, #modal * { visibility: visible !important; } #modal { position: fixed !important; inset: 0 !important; background: #fff !important; color: #000 !important; } #modal button { display: none !important; } }</style>
 </head>
@@ -178,6 +280,7 @@ input[type=search] { font: inherit; background: var(--panel); color: var(--text)
       <div class="title"><b id="cl-name"></b> <span class="stars" id="cl-stars"></span><small id="cl-sub"></small></div>
       <button id="btn-guide" data-t="🧭 Guide">🧭 Guide</button>
       <button id="btn-bank" data-t="📋 Q&amp;A Bank">📋 Q&amp;A Bank</button>
+      <div id="tabs" role="tablist"><button id="tab-q" role="tab" data-t="❓ Questions">❓ Questions</button><button id="tab-build" role="tab" data-t="🌉 Build">🌉 Build</button></div>
     </div>
     <div id="chips"></div>
     <div id="buildwrap"><canvas id="build"></canvas><div id="buildinfo"></div></div>

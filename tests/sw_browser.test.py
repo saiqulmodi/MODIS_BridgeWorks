@@ -3,13 +3,13 @@
     python tests/sw_browser.test.py
 
 One local address serves first the LIVE version (b21990b, cache bridgeworks-campus-v18, taken with git archive), then
-the working tree's docs/ (v19), so a returning player's save and service worker really come from the live version.
+the working tree's docs/ (v23), so a returning player's save and service worker really come from the live version.
 Service workers run for real. Profiles are short folders (C:\\t\\bw-s-..., under 40 characters).
 For each fixture (tests/old-save-class10.json, old-save-start-1.json, old-save-class12.json):
 1) under v18: the fixture is loaded, the live code migrates it, v18's worker takes control and caches the game; fake
    caches ecos-v8 and setu-shilpa-v13 (3 files each) are added while v18 runs; the save, the minimap and every class
    bar (or the start screen) are recorded;
-2) the address switches to v19: v19 takes control, bridgeworks-campus-v18 is deleted, ecos-v8 and setu-shilpa-v13 are
+2) the address switches to v23: v23 takes control, bridgeworks-campus-v18 is deleted, ecos-v8 and setu-shilpa-v13 are
    kept with their files; the save is exactly as v18 left it and every class shows exactly what it showed before.
 For the Class 10 returning player, after the update: offline reload and a cached class work; a class in no cache
 shows the offline message and Retry (offline Retry shows it again, online Retry loads it); two tabs never lower
@@ -23,7 +23,7 @@ from playwright.sync_api import sync_playwright
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
 
 BEFORE = "b21990b"                                      # live on master /docs: v18, activate deletes every other cache
-OLD_CACHE, NEW_CACHE = "bridgeworks-campus-v18", "bridgeworks-campus-v19"
+OLD_CACHE, NEW_CACHE = "bridgeworks-campus-v18", "bridgeworks-campus-v23"
 OTHERS = {"ecos-v8": ["/MODIS_EcosSynthetica/index.html", "/MODIS_EcosSynthetica/js/app.js", "/MODIS_EcosSynthetica/data/neet-11.json"],
           "setu-shilpa-v13": ["/FAILSPAN/index.html", "/FAILSPAN/js/game.js", "/FAILSPAN/data/q/12.json"]}
 MSG = "This class needs an internet connection the first time you open it."

@@ -339,9 +339,43 @@
   function show(name) {
     view = name;
     for (const s of ["start", "world", "class"]) $("screen-" + s).classList.toggle("show", s === name);
+    $("app").dataset.tab = name === "class" ? $("screen-class").dataset.tab || "" : "";
     if (name !== "class") stopSpeech();
     if (name === "world") { buildMinimap(); resizeWorld(); if (world.focusLevel) world.focus(world.focusLevel); }
     if (name === "class") resizeBuild();
+  }
+  // ---------------- phone tabs: ❓ Questions / 🌉 Build (a computer shows both side by side, no tabs) ----------------
+  const SIDE = matchMedia("(min-width: 1000px) and (min-height: 600px)");
+  let tabTimer = 0;
+  function setTab(k) {
+    clearTimeout(tabTimer); tabTimer = 0;
+    $("screen-class").dataset.tab = $("app").dataset.tab = k;
+    for (const [id, on] of [["tab-q", k === "q"], ["tab-build", k === "b"]]) { $(id).classList.toggle("on", on); $(id).setAttribute("aria-selected", on); }
+    if (k === "q") fitCard(); else resizeBuild();
+  }
+  $("tab-q").onclick = () => setTab("q");
+  $("tab-build").onclick = () => setTab("b");
+  // a long question shrinks a little to fit; if it is still too long, only the text above Next scrolls (25-Dec)
+  function fitCard() {
+    const c = $("card").querySelector(".cbody"); if (!c) return;
+    const kids = [...c.children];
+    kids.forEach(ch => { ch.style.zoom = ""; });
+    if (!c.clientHeight) return;
+    for (let z = 0.95; c.scrollHeight > c.clientHeight + 1 && z >= 0.85; z -= 0.05) kids.forEach(ch => { ch.style.zoom = z.toFixed(2); });
+    moreBelow();
+  }
+  // a small ▼ shows while there is more text or another answer below
+  function moreBelow() {
+    const c = $("card").querySelector(".cbody"); if (c) $("card").classList.toggle("more", c.scrollHeight - c.scrollTop - c.clientHeight > 6);
+  }
+  // after a right answer: about 1 second on the Build tab, so the new parts are seen arriving, then back to the question
+  function flashBuild(me, n) {
+    if (cur !== me || view !== "class") return;
+    const g = document.createElement("div"); g.className = "gain"; g.textContent = t("+{n} parts", { n });
+    $("buildwrap").appendChild(g); setTimeout(() => g.remove(), 1000);
+    if (SIDE.matches || cur.weekly) return;
+    setTab("b");
+    tabTimer = setTimeout(() => { tabTimer = 0; if (cur === me && view === "class") setTab("q"); }, 1100);
   }
   // mouse wheel scrolls the chip row, toolbar and minimap sideways (they swipe on phones)
   for (const id of ["chips", "toolbar", "minimap"]) $(id).addEventListener("wheel", e => {
@@ -563,6 +597,7 @@
     cur = newCur({ level, info, project, design: designs[level], mat: project.materials[0], size: project.sizes[1] || project.sizes[0] });
     $("toolbar").hidden = false;
     $("card").hidden = false; $("chips").hidden = false; $("btn-bank").hidden = false;
+    $("tabs").hidden = false; $("screen-class").classList.remove("weekly"); setTab("q");
     $("card").innerHTML = `<div class="q">${esc(t("Loading {name} questions…", { name: lname(info) }))}</div>`;
     show("class");
     renderClassbar(); renderChips(); renderToolbar(); renderInfo();
@@ -674,10 +709,11 @@
     const daily = done >= DAILY_GOAL ? t("Daily challenge done ✓") : t("Daily challenge: {a}/{b} right today", { a: done, b: DAILY_GOAL });
     const note = getLang() === "bn" && !q.bn ? ` <small>${t("(English only)")}</small>` : "";
     const auto = readsAloud() ? `<label><input type="checkbox" id="c-auto" ${S.autoRead ? "checked" : ""}> ${t("Auto-read")}</label>` : "";
-    c.innerHTML = `<div class="head"><span>${esc(lname(cur.info))} · ${esc(sname(q.s))} · ${t("right = +{n} parts", { n: cur.project.parts_per_correct })}${note}</span>` +
+    c.innerHTML = `<div class="cbody"><div class="head"><span>${esc(lname(cur.info))} · ${esc(sname(q.s))} · ${t("right = +{n} parts", { n: cur.project.parts_per_correct })}${note}</span>` +
       `<span class="daily">${daily}</span></div>` +
       `<div class="qrow"><div class="q">${esc(v.q)}</div><span class="read"><button id="c-read">${t("🔈 Read")}</button>${auto}</span></div>` +
-      `<div class="opts"></div><div class="exp" id="exp"></div>`;
+      `<div class="opts"></div><div class="exp" id="exp"></div></div><div class="cfoot" id="cfoot"></div>`;
+    c.querySelector(".cbody").onscroll = moreBelow;
     const opts = c.querySelector(".opts");
     v.o.forEach((o, k) => {
       const b = document.createElement("button");
@@ -688,6 +724,7 @@
     $("c-read").onclick = readQuestion;
     if ($("c-auto")) $("c-auto").onchange = e => { S.autoRead = e.target.checked; save(); if (S.autoRead) readQuestion(); else stopSpeech(); };
     cur.answered = false;
+    fitCard();
     if (readsAloud() && S.autoRead) readQuestion();
   }
   function answer(k) {
@@ -706,14 +743,17 @@
       if (q.s === "bridge") S.bridgeCorrect[cur.level] = (S.bridgeCorrect[cur.level] || 0) + 1;
       dailyTick(); sfx.right();
       line = `<span>${t("✓ Right! +{n} parts.", { n: cur.project.parts_per_correct })} ${esc(v.e)}</span>`;
+      setTimeout(flashBuild, 450, cur, cur.project.parts_per_correct);
     } else {
       btns[k].classList.add("wrong");
       S.score = Math.max(0, S.score - WRONG_PTS); S.treasury = Math.max(0, S.treasury - WRONG_CASH);
       sfx.wrong();
       line = `<span>${esc(t("✗ Answer: {a}.", { a: v.o[q.a] }))} ${esc(v.e)}</span>`;
     }
-    $("exp").innerHTML = line + `<button class="primary" id="btn-next">${t("Next ▶")}</button>`;
+    $("exp").innerHTML = line;
+    $("cfoot").innerHTML = `<button class="primary" id="btn-next">${t("Next ▶")}</button>`;     // always in view, under the text
     $("btn-next").onclick = nextQ;
+    fitCard();
     if (!UNLOCK_ALL) U.update(LV, S);          // right answers may open the next batch; saved below, never lowered
     announceOpenings(openBefore);
     checkBadges(); save(); hud(); renderInfo(); renderClassbar();
@@ -786,6 +826,7 @@
     }
     cur = newCur({ level: key, weekly: true, info: null, project: p, design: designs[key], mat: p.materials[0], size: p.sizes[1] || p.sizes[0] });
     $("card").hidden = true; $("chips").hidden = true; $("btn-bank").hidden = true; $("toolbar").hidden = false;
+    $("tabs").hidden = true; $("screen-class").classList.add("weekly"); setTab("b");
     show("class"); renderClassbar(); renderChips(); renderToolbar();
     setMsg(t("Weekly challenge: parts are free. Build with as few parts as you can, then Test."));
     track("level_start", { level: "weekly", week: w });
@@ -843,11 +884,13 @@
     if (!msg) { msg = cur.guide ? guideLine() : t("Physics: {s}", { s: t(p.lesson) }); cls = ""; }
     const partsTxt = cur.weekly ? `${t("Weekly challenge")} · ${d.partsUsed()}` :
       `${t("Parts {p} (+{n} per right answer)", { p: d.parts, n: p.parts_per_correct })} · ${t("par {p} parts (used {u})", { p: p.par_parts, u: d.partsUsed() })}`;
-    $("buildinfo").innerHTML = `<div class="goal">${esc(t(p.goal))}</div>` +
+    $("buildinfo").classList.toggle("hasmsg", !!cur.msg);
+    $("buildinfo").innerHTML = `<div class="in"><div class="goal">${esc(t(p.goal))}</div>` +
       `<div class="parts">${partsTxt} · ${esc(t(p.vehicle.name))} ${(p.vehicle.mass / 1000).toFixed(1)} t` +
       `${p.impact !== 1 ? " " + t("× {n} impact", { n: p.impact }) : ""} · ${t("span {n} m", { n: p.span })}</div>` +
-      `<div class="msg ${cls}">${esc(msg)}</div>`;
+      `<div class="msg ${cls}">${esc(msg)}</div></div>`;
   }
+  $("buildinfo").onclick = () => $("buildinfo").classList.toggle("open");     // phones show a short version; a tap opens all of it
   function guideLine() {
     const n = nextGuided();
     if (!n) return t("Guide: everything is built - press Test!");
@@ -857,14 +900,17 @@
 
   function renderToolbar() {
     const tb = $("toolbar"), p = cur.project; tb.innerHTML = "";
-    const add = (label, fn, on, cls) => { const b = document.createElement("button"); b.textContent = label; b.onclick = fn; if (on) b.classList.add("on"); if (cls) b.classList.add(cls); tb.appendChild(b); return b; };
+    const add = (label, fn, on, cls) => { const b = document.createElement("button"); b.onclick = fn;
+      const k = cls === "ico" ? label.indexOf(" ") : -1;     // on phones 🗑 and ↶ show only their picture
+      if (k > 0) { b.textContent = label.slice(0, k); const w = document.createElement("span"); w.textContent = label.slice(k); b.appendChild(w); b.title = label.slice(k + 1); b.setAttribute("aria-label", b.title); } else b.textContent = label;
+       if (on) b.classList.add("on"); if (cls) b.classList.add(cls); tb.appendChild(b); return b; };
     const sep = () => { const s = document.createElement("span"); s.className = "sep"; tb.appendChild(s); };
     p.materials.forEach(m => add(matName(m), () => { cur.mat = m; renderToolbar(); }, cur.mat === m));
     sep();
     p.sizes.forEach(s => add(`${s} (${CAT.size_cost[s]})`, () => { cur.size = s; renderToolbar(); }, cur.size === s));
     sep();
-    add(t("🗑 Delete"), () => { cur.del = !cur.del; cur.forces = false; cur.sel = null; setMsg(cur.del ? t("Delete mode: tap a member you built to remove it (parts come back).") : ""); renderToolbar(); }, cur.del);
-    add(t("↶ Undo"), undo);
+    add(t("🗑 Delete"), () => { cur.del = !cur.del; cur.forces = false; cur.sel = null; setMsg(cur.del ? t("Delete mode: tap a member you built to remove it (parts come back).") : ""); renderToolbar(); }, cur.del, "ico");
+    add(t("↶ Undo"), undo, false, "ico");
     add(t("Clear"), () => { if (!busy()) { cur.design.clear(); cur.sel = null; setMsg(t("Cleared - all parts returned.")); edited(); } });
     sep();
     add(t("🔍 Forces"), () => { cur.forces = !cur.forces; cur.del = false; cur.sel = null; cur.fj = null; setMsg(cur.forces ? t("Forces mode: tap a joint to see the pushes and pulls on it.") : ""); renderToolbar(); }, cur.forces);
@@ -1251,9 +1297,28 @@
   $("btn-back").onclick = () => { save(); show("world"); if (!cur.weekly) world.focus(cur.level); };
   $("btn-bank").onclick = openBank;
   // the other game (FAILSPAN 3D <-> BridgeWorks 2D) on the player's demand; each keeps its own progress
+  // hidden unless FAILSPAN is confirmed available: on stratos.games it can be held back, and the button led to a 404 (25-Dec-2026)
+  const onStratos = /stratos/.test(location.hostname);
+  const otherUrl = onStratos ? "/play/saiqulmodi-failspan/" : "https://saiqulmodi.github.io/FAILSPAN/";
+  const showOther = on => { $("btn-other").style.display = on ? "" : "none"; };
+  async function checkOther() {
+    showOther(false);
+    if (!navigator.onLine) return;
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 5000);   // slow = stays hidden
+    const opts = { cache: "no-store", signal: ctl.signal };
+    try {
+      // the site's own game list first, so a held-back game never logs a 404 in the console
+      if (onStratos && !(await (await fetch("/games.json", opts)).json()).games.some(g => g.slug === "saiqulmodi-failspan")) return;
+      // HEAD goes past sw.js (it only answers GET), so a saved copy can never count as available
+      const r = await fetch(otherUrl, Object.assign({ method: "HEAD" }, opts));
+      showOther(r.ok && navigator.onLine);
+    } catch (e) { /* stays hidden */ } finally { clearTimeout(timer); }
+  }
+  checkOther();
+  window.addEventListener("online", checkOther);
+  window.addEventListener("offline", () => showOther(false));
   $("btn-other").onclick = () => {
-    const url = /stratos/.test(location.hostname) ? "/play/saiqulmodi-failspan/" : "https://saiqulmodi.github.io/FAILSPAN/";
-    try { window.top.location.href = url; } catch (e) { location.href = url; }
+    try { window.top.location.href = otherUrl; } catch (e) { location.href = otherUrl; }
   };
   $("btn-bankall").onclick = openBank;
   $("btn-guide").onclick = openGuide;
@@ -1280,6 +1345,7 @@
   // the canvases change size when the question card or chips change, not only on window resize
   if ("ResizeObserver" in window) {
     new ResizeObserver(() => { if (view === "class") resizeBuild(); }).observe(bc);
+    new ResizeObserver(() => { if (view === "class") fitCard(); }).observe($("card"));
     new ResizeObserver(() => { if (view === "world") resizeWorld(); }).observe(wc);
   }
 
