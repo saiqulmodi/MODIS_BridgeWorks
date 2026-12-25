@@ -14,6 +14,9 @@ Asked: "Copy today's BridgeWorks fixes from the Stratos copy into this original 
 - Cache name v23: Stratos uses v22, and the two versions differ.
 - Still only on Stratos: Stratos Resume (Continue), big answer cards with new tap/wrong sounds, longer `game.json` text, `preview.mp4`.
 
+- Asked later the same day ("yes 1 and 2"): `.gitignore` now blocks .env, creds, credentials, token, secret, .key and .pem files;
+  pushed to GitHub `main` and `master` (GitHub Pages serves `master`, folder `docs/`).
+
 ## Known problems (25-Dec-2026, not changed)
 - `python -m pytest` (the old desktop Python game): 8 failed, 90 passed, 86 errors, the same before and after the web fixes.
   Main cause: the tests call `App(save=...)`, but `game/app.py` `App.__init__` takes no arguments.
