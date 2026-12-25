@@ -315,8 +315,8 @@
   // ---------------- HUD and language ----------------
   function hud() {
     const sub = Math.max(0, S.score * SUBSIDY_PER_POINT);
-    if (innerWidth < 560) {
-      const cr = n => n >= 1e7 ? "₹" + (n / 1e7).toFixed(2) + " Cr" : n >= 1e5 ? "₹" + (n / 1e5).toFixed(1) + " L" : inr(n);
+    if (innerWidth <= 560) {          // the same width as the phone rules in index.html
+      const cr = n => n >= 1e7 ? "₹" + (n / 1e7).toFixed(n >= 1e10 ? 0 : 2) + " Cr" : n >= 1e5 ? "₹" + (n / 1e5).toFixed(1) + " L" : inr(n);
       $("stats").innerHTML = `<span>⭐ ${S.score}</span><span>${cr(S.treasury)}</span><span>${t("Subsidy")} ${cr(sub)}</span>` +
         `<span>🚗 ${S.vehicles}</span><span class="gold">🔥 ${S.streak}</span>`;
     } else {
