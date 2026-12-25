@@ -1,5 +1,5 @@
 /* Which questions of each class are open (owner rules, 28-Nov-2026). Pure functions, no page needed, so
- * tests/unlock.test.js checks the same code the game runs.
+ * tests/unlock_repair.test.js checks the same code the game runs. Same rules as FAILSPAN's js/unlock.js, plus repair().
  *
  * Class order is data/levels.json: Class 8, 9, 10, 11, 12, BE, NIT, IIT, Expert Engineer. The "previous class"
  * is the one just before in that order.
@@ -16,6 +16,25 @@
   const DEMO = 10, STEP = 10, FULL_AT = 100, VERSION = 1;
 
   const blank = () => ({ v: VERSION, full: {}, open: {}, half: {} });
+  const isObj = x => !!x && typeof x === "object" && !Array.isArray(x);
+  const PARTS = ["full", "open", "half"];
+  const whole = u => isObj(u) && PARTS.every(p => isObj(u[p]));
+  // the record with every part present: the good parts as they are, a missing or damaged part empty
+  const parts = u => whole(u) ? u : PARTS.reduce((o, p) => { if (!isObj(o[p])) o[p] = {}; return o; }, Object.assign(blank(), isObj(u) ? u : {}));
+
+  // A half-missing record (a part lost or damaged; BridgeWorks, 25-Dec-2026): keeps every good part and fills the gaps.
+  // update() then opens again what the right answers give. A class with more right answers than the rule opens
+  // must have been open before (kept from the old rules), so it opens fully. Returns true when something was repaired.
+  function repair(levels, s) {
+    if (!isObj(s.unlock) || (whole(s.unlock) && s.unlock.v === VERSION)) return false;
+    const lost = !whole(s.unlock);
+    s.unlock = Object.assign({}, parts(s.unlock), { v: VERSION });
+    if (lost) levels.forEach((L, k) => {
+      const c = Math.max(s.unlock.open[L.l] || 0, s.start < 0 ? 0 : rule(levels, s, k));
+      if (!s.unlock.half[L.l] && ((s.doneN || {})[L.l] || 0) > c) s.unlock.full[L.l] = 1;
+    });
+    return true;
+  }
   // right answers in class P (the previous class) that open the next class fully: FULL_AT, or all of P if smaller
   const fullAt = P => Math.min(FULL_AT, P && P.n >= 0 ? P.n : FULL_AT);
 
@@ -30,10 +49,11 @@
 
   // saves anything newly opened; never lowers what is saved. Returns true when something changed.
   function update(levels, s) {
-    if (!s.unlock || s.unlock.v !== VERSION) s.unlock = Object.assign(blank(), s.unlock, { v: VERSION });
+    const fixed = repair(levels, s);
+    if (!isObj(s.unlock)) s.unlock = blank();
     const u = s.unlock;
-    if (s.start < 0) return false;                  // nothing is saved before a starting class is picked
-    let changed = false;
+    if (s.start < 0) return fixed;                  // nothing is saved before a starting class is picked
+    let changed = fixed;
     levels.forEach((L, k) => {
       if (u.full[L.l]) return;
       const c = rule(levels, s, k);
@@ -45,7 +65,7 @@
 
   // what is open in class k: full, count (first `count` questions in row order), half, locked
   function state(levels, s, k) {
-    const L = levels[k], u = s.unlock || blank();
+    const L = levels[k], u = parts(s.unlock);
     const full = !!u.full[L.l];
     const half = !full && !!u.half[L.l];
     const below = s.start >= 0 && k < s.start;      // below the starting class: locked unless kept from before
@@ -65,6 +85,7 @@
   // 50% -> every second question open). Nothing else in the saved progress is touched.
   function migrate(levels, s, existing) {
     if (s.unlock && s.unlock.v === VERSION) return false;
+    if (isObj(s.unlock) && PARTS.some(p => isObj(s.unlock[p]))) { update(levels, s); return true; }   // only its version was lost: repaired, not reset
     s.unlock = blank();
     if (existing && s.start >= 0) {
       levels.forEach((L, k) => {
@@ -77,7 +98,7 @@
     return true;
   }
 
-  const api = { DEMO, STEP, FULL_AT, VERSION, fullAt, rule, update, state, pool, migrate };
+  const api = { DEMO, STEP, FULL_AT, VERSION, fullAt, rule, update, state, pool, migrate, repair };
   root.BWUnlock = api;
   if (typeof module !== "undefined") module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

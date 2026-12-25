@@ -6,7 +6,7 @@ Runs the WORKING TREE's docs/ in headless Chromium, on a desktop window and on a
 short profile folders (C:\\t\\bw-n-..., under 40 characters). Every page is watched for errors and failed requests;
 the only requests allowed to fail are the ones a check breaks on purpose (the offline class, the missing unlock.js).
 
-1. Files: js/unlock.js is FAILSPAN's, byte-identical, in docs/ and web/; docs/ and web/ are identical for the
+1. Files: js/unlock.js is FAILSPAN's plus repair() (25-Dec-2026), the same in docs/ and web/; docs/ and web/ are identical for the
    release files; sw.js only lists js/unlock.js and says v18; the old rule's names are gone from game.js.
 2. Migration, per fixture (tests/old-save-*.json, made by running ff75bfe), against tests/old-rule-expected.json:
    every class the old rule opened (full or half) is open in the same way or more, half classes keep every second
@@ -28,7 +28,7 @@ import old_saves_lib as L
 from playwright.sync_api import sync_playwright
 
 DOCS, WEB = os.path.join(L.REPO, "docs"), os.path.join(L.REPO, "web")
-UNLOCK_SHA = "377ce4aed634ad57cceaa0780123f2ec220d708754f6111d04ab070aae4c48a0"   # FAILSPAN js/unlock.js (46c8a77)
+UNLOCK_SHA = "167524f237d612334ce80bfb35974eea2b162ce0830ff2a5fae32bce825c1789"   # FAILSPAN js/unlock.js (46c8a77) plus repair() (25-Dec-2026)
 OLD = json.load(open(os.path.join(L.HERE, "old-rule-expected.json"), encoding="utf-8"))["fixtures"]
 NAMES = ["Class 8", "Class 9", "Class 10", "Class 11", "Class 12", "BE", "NIT", "IIT", "Expert Engineer"]
 # What the new rule gives each fixture right after the migration: "full", "half+10" (old half kept, plus the demo),
@@ -74,7 +74,7 @@ def check(cond, msg):
 # ---------------- 1. files ----------------
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
 for root in (DOCS, WEB):
-    check(sha(os.path.join(root, "js", "unlock.js")) == UNLOCK_SHA, f"{os.path.basename(root)}/js/unlock.js is FAILSPAN's, byte-identical")
+    check(sha(os.path.join(root, "js", "unlock.js")) == UNLOCK_SHA, f"{os.path.basename(root)}/js/unlock.js is the checked version (FAILSPAN's rules plus repair)")
 for f in ["index.html", "sw.js", "js/game.js", "js/i18n.js", "js/unlock.js", "js/truss.js", "js/intro.js", "data/levels.json"]:
     check(open(os.path.join(DOCS, f), "rb").read() == open(os.path.join(WEB, f), "rb").read(), f"docs/{f} and web/{f} are identical")
 sw = subprocess.run(["git", "-C", L.REPO, "show", "b21990b:docs/sw.js"], check=True, capture_output=True).stdout.decode("utf-8")   # release 2's sw.js (release 3 is checked by tests/sw_cache.test.js)

@@ -23,7 +23,7 @@ from playwright.sync_api import sync_playwright
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
 
 BEFORE = "b21990b"                                      # live on master /docs: v18, activate deletes every other cache
-OLD_CACHE, NEW_CACHE = "bridgeworks-campus-v18", "bridgeworks-campus-v23"
+OLD_CACHE, NEW_CACHE = "bridgeworks-campus-v18", "bridgeworks-campus-v24"
 OTHERS = {"ecos-v8": ["/MODIS_EcosSynthetica/index.html", "/MODIS_EcosSynthetica/js/app.js", "/MODIS_EcosSynthetica/data/neet-11.json"],
           "setu-shilpa-v13": ["/FAILSPAN/index.html", "/FAILSPAN/js/game.js", "/FAILSPAN/data/q/12.json"]}
 MSG = "This class needs an internet connection the first time you open it."

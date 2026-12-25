@@ -1,7 +1,7 @@
 // BridgeWorks release 3: the service worker keeps the other games' caches.  node tests/sw_cache.test.js
 // FAILSPAN (setu-shilpa-*), EcosSynthetica (ecos-*) and BridgeWorks share saiqulmodi.github.io. docs/sw.js is run in a
 // sandbox with a fake cache store and network:
-// 1) the cache name is bridgeworks-campus-v23; docs/sw.js and web/sw.js are byte-identical;
+// 1) the cache name is bridgeworks-campus-v24; docs/sw.js and web/sw.js are byte-identical;
 // 2) activate deletes only older bridgeworks-campus-* caches and keeps ecos-* and setu-shilpa-* caches with their files;
 // 3) nothing else in sw.js changed against b21990b (v18) except the cache name, the activate filter and its comment;
 // 4) install, offline answers and the 503 still work as before.
@@ -59,12 +59,12 @@ function world({ online = true } = {}) {
 (async () => {
   // ---- 1) name, docs/ and web/ identical
   let w = world();
-  check(w.CACHE === "bridgeworks-campus-v23", `cache name is bridgeworks-campus-v23 (got ${w.CACHE})`);
+  check(w.CACHE === "bridgeworks-campus-v24", `cache name is bridgeworks-campus-v24 (got ${w.CACHE})`);
   check(fs.readFileSync(path.join(DOCS, "sw.js")).equals(fs.readFileSync(path.join(R, "web", "sw.js"))), "docs/sw.js and web/sw.js are byte-identical");
 
   // ---- 3) only the cache name, the activate filter and its comment changed against b21990b
   const before = execFileSync("git", ["-C", R, "show", "b21990b:docs/sw.js"]).toString("utf8").replace(/\r\n/g, "\n");
-  const want = before.replace('const CACHE = "bridgeworks-campus-v18";', 'const CACHE = "bridgeworks-campus-v23";')
+  const want = before.replace('const CACHE = "bridgeworks-campus-v18";', 'const CACHE = "bridgeworks-campus-v24";')
     .replace("  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE)",
              "  // only this game's old caches: FAILSPAN (setu-shilpa-*) and EcosSynthetica (ecos-*) share this site and keep theirs\n" +
              "  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(\"bridgeworks-campus-\") && k !== CACHE)");
@@ -111,7 +111,7 @@ function world({ online = true } = {}) {
   // a fresh install with no caches at all: activate deletes nothing it should not
   w = world(); w.stores["ecos-v8"] = new Map([[SITE + "MODIS_EcosSynthetica/index.html", new Response("e")]]);
   await w.fire("install"); await w.fire("activate");
-  check(Object.keys(w.stores).sort().join() === ["bridgeworks-campus-v23", "ecos-v8"].join(), "first visit: only bridgeworks-campus-v23 is added, ecos-v8 stays");
+  check(Object.keys(w.stores).sort().join() === ["bridgeworks-campus-v24", "ecos-v8"].join(), "first visit: only bridgeworks-campus-v24 is added, ecos-v8 stays");
 
   console.log(fails ? `${fails} FAILED` : "all sw cache checks passed");
   process.exit(fails ? 1 : 0);
