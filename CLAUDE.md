@@ -11,7 +11,7 @@ Asked: "Copy today's BridgeWorks fixes from the Stratos copy into this original 
 - Phone layout (Stratos 4afc8ddf): the bridge drawing is clear on phones, Next is always in view.
 - FAILSPAN button shows only when FAILSPAN is available (Stratos 04fcd98f).
 - The Questions/Build tabs and the side-by-side computer view (part of Stratos 820e312a, 5 Dec) came too: the phone layout needs them.
-- Cache name v23 (v24 since the later fixes below): Stratos uses v22, and the two versions differ.
+- Cache name v23 (v24 since the later fixes below): Stratos uses v23 (since 26-Dec-2026), and the two versions differ.
 - Still only on Stratos: Stratos Resume (Continue), big answer cards with new tap/wrong sounds, longer `game.json` text, `preview.mp4`.
 
 - Asked later the same day ("yes 1 and 2"): `.gitignore` now blocks .env, creds, credentials, token, secret, .key and .pem files;
@@ -27,7 +27,8 @@ and stop the money text hiding behind the top buttons on phones. Retest old save
 - Cover (`thumbnail.png`, web/ and docs/): Class 8, 9-10, 11-12, BE/NIT/IIT, Expert Engineer.
 - Money text: complete from 320 px up, also after turning the phone. 1,000 crore and more shows without decimals.
 - Cache name v24. Checked in Chromium and WebKit, 8 sizes, English and Bengali; all old-save tests pass.
-- NOT on Stratos yet: these three are to be copied to `games/saiqulmodi-bridge-genius` later (its copy was left as it is).
+- Copied to Stratos staging on 26-Dec-2026 (user: "copy the BridgeWorks repairs to Stratos staging"), commit 6da03fb8, cache v23 there. All old-save tests pass on that copy.
+  To run `new_rule.test.py` on the Stratos copy, the test must drop the letter A-D that its answer cards put before each answer.
 
 ## Known problems (25-Dec-2026, not changed)
 - `python -m pytest` (the old desktop Python game): 8 failed, 90 passed, 86 errors, the same before and after the web fixes.
